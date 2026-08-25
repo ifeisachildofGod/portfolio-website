@@ -1,0 +1,25 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Variable Title -->
+    <title>{% block title %}Da Child of God{% endblock %}</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="{% static 'pages/_partials/style.css' %}">
+    <link rel="stylesheet" href="{% block stylesheet %}{% endblock %}">
+    
+    <!-- Icons -->
+    <link rel="icon" href="{% static 'static/logo.png' %}" type="image/png">
+    <link rel="apple-touch-icon" href="{% static 'static/logo.png' %}" type="image/png">
+</head>
+<body>
+    {% include 'pages/_partials/header.html' %}
+    <main>{% block content %}{% endblock %}</main>
+    {% include 'pages/_partials/footer.html' %}
+</body>
+</html>
