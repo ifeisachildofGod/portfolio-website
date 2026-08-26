@@ -8,5 +8,4 @@ urlpatterns = [
     path('products', views.products, name='products'),
     path('donate', views.donate, name='donate'),
     path('support', views.support, name='support'),
-    path('contact', views.contact, name='contact'),
 ]

@@ -1,0 +1,29 @@
+{% extends 'pages/_partials/base.html' %}
+{% load static %}
+
+{% block title %}Products - Da Child of God{% endblock %}
+{% block stylesheet %}{% static 'css/pages/products.css' %}{% endblock %}
+
+{% block content %}
+    <section>
+        <h2>Official COG Products</h2>
+        <p>
+            These are the products made by me.
+            Most are free, but some are paid. Please check out the paid ones 😉, it really pays off.
+            Some of the products may also be redirects to the products of our long-term sponsors, or just products I want to promote.
+            So, enjoy ;).
+        </p>
+    </section>
+    <section>
+        {% for product in products %}
+            <div class="product">
+                <img src="{{ product.cover_image.url }}" alt="{{ product.name }}">
+                <h3>{{ product.name }}</h3>
+                <p class="description">{{ product.description }}</p>
+                <p class="price">Price: ${{ product.price }}</p>
+            </div>
+        {% empty %}
+            <p class="products-empty">No products available at the moment.</p>
+        {% endfor %}
+    </section>
+{% endblock %}

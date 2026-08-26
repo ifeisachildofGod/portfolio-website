@@ -1,0 +1,16 @@
+{% extends 'pages/_partials/base.html' %}
+{% load static %}
+
+{% block title %}Blog - Da Child of God{% endblock %}
+{% block stylesheet %}{% static 'css/pages/blog.css' %}{% endblock %}
+
+
+{% block content %}
+    {% for post in blog_posts %}
+        <div class="blog">
+            <h3>{{ post.title }} <span>{{ post.publish_date }}</span></h3>
+            <p class="content">{{ post.content }}</p>
+        </div>
+    {% empty %}
+    {% endfor %}
+{% endblock %}

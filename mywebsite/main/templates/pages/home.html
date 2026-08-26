@@ -1,0 +1,42 @@
+{% extends 'pages/_partials/base.html' %}
+{% load static %}
+
+{% block title %}Home - Da Child of God{% endblock %}
+{% block stylesheet %}{% static 'css/pages/home.css' %}{% endblock %}
+
+{% block content %}
+    <article>
+        <h1>The Child of God</h1>
+        <section>
+            <h2>About</h2>
+            <p>I am the child of God.</p>
+        </section>
+        <section>
+            <h2>Skills</h2>
+            <p>I have various skills in coding and development.</p>
+        </section>
+        <section>
+            <h2>Testimonials</h2>
+            <p>Here are some testimonials from people I've worked with.</p>
+        </section>
+        <section>
+            <h2>Contact</h2>
+            <p>You can reach me via the contact form.</p>
+        </section>
+    </article>
+
+    <aside>
+        <section>
+            <div><img src="{% static 'logo.png' %}" alt="The child of God logo"></div>
+            <p>I am the child of God</p>
+            <p>I like to <a href="github link">code</a></p>
+        </section>
+        <section>
+            <a href="#about">About</a>
+            <a href="#skills">Skillset</a>
+            <a href="#testimonals">Testimonals</a>
+            <a href="#contact">Contact</a>
+        </section>
+        <footer><!-- Link to social media or other pages -->&copy; 2024 Da Child of God</footer>
+    </aside>
+{% endblock %}
