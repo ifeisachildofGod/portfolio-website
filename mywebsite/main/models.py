@@ -13,7 +13,7 @@ class Project(models.Model):
     
     title = models.CharField(max_length=100)
     description = models.TextField()
-    cover_image = models.ImageField(upload_to='static/images/projects/')
+    cover_image = models.ImageField(upload_to='projects/')
     state = models.PositiveSmallIntegerField(choices=state_choices.items(), default=1)
     link = models.URLField(blank=True, null=True)
     
@@ -26,7 +26,7 @@ class Project(models.Model):
 class Product(models.Model):
     name = models.CharField(max_length=100)
     description = models.TextField()
-    cover_image = models.ImageField(upload_to='static/images/products/')
+    cover_image = models.ImageField(upload_to='products/')
     price = models.DecimalField(max_digits=10, decimal_places=2)
 
     def __str__(self):

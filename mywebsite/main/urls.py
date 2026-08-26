@@ -9,3 +9,4 @@ urlpatterns = [
     path('donate', views.donate, name='donate'),
     path('support', views.support, name='support'),
 ]
+
