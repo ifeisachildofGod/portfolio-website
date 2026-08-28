@@ -1,3 +1,6 @@
+import math
+import random
+
 from django.db import models
 
 # Create your models here.
@@ -24,10 +27,57 @@ class Project(models.Model):
         return f"{self.title} - {self.get_state_display()}"
 
 class Product(models.Model):
+    sales_suffices = [None, None, None, "k", None, None, "m", None, None, "b", None, None, "t", None, None, "q"]
+    sell_terms = {
+            0: ('Software', "Downloads", "Download"),
+            1: ('Physical', "Sales", "Buy"),
+        }
+    
     name = models.CharField(max_length=100)
     description = models.TextField()
     cover_image = models.ImageField(upload_to='products/')
-    price = models.DecimalField(max_digits=10, decimal_places=2)
+    price = models.DecimalField(max_digits=10, decimal_places=2, null=True)
+    category = models.PositiveSmallIntegerField(choices={k: v for k, (v, _, _) in sell_terms.items()}, default=0)
+    brand_alias = models.CharField(max_length=100)
+    brand_link = models.URLField(blank=True, null=True)
+    purchase_link = models.URLField()
+    
+    def sales(self):
+        # Get the amount of sales from the database
+        
+        return random.randint(0, 200_000_000)
+    
+    def abbreviate_number(self, number: int | float):
+        suffix_index = int(math.log(number, 10))
+        selected_suffix = next((s for s in reversed(self.sales_suffices[:suffix_index + 1]) if s is not None), None)
+        selected_suffix_index = self.sales_suffices.index(selected_suffix)
+        
+        if selected_suffix is None:
+            return str(number)
+        
+        characterisic_value = round(number / 10 ** selected_suffix_index, 1)
+        if int(math.log(characterisic_value, 10)) > 0 or not characterisic_value % 1:
+            characterisic_value = int(characterisic_value)
+        
+        return f"{characterisic_value}{selected_suffix}"
+    
+    def get_price_repr(self):
+        if self.price:
+            return f"₦{self.abbreviate_number(self.price)}"
+        else:
+            return "<b>Free</b>"
+    
+    def get_sales_repr(self):
+        return self.abbreviate_number(self.sales())
+    
+    def get_category(self):
+        return self.sell_terms[self.category][0]
+    
+    def get_record_type(self):
+        return self.sell_terms[self.category][1]
+    
+    def get_purchase_type(self):
+        return self.sell_terms[self.category][2]
 
     def __str__(self):
         return self.name

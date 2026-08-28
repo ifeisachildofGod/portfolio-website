@@ -1,0 +1,21 @@
+<div class="product-card">
+    <div class="image-div">
+        <img class="image" src="{{ product.cover_image.url }}" alt="{{ product.name }}">
+        <p class="price-tag">{% autoescape off %}{{ product.get_price_repr }}{% endautoescape %}</p>
+    </div>
+    
+    <div class="info-div">
+        <div class="info-content-div">
+            <p class="card-info">{{ product.name }}</p>
+            <div class="card-sub-info">
+                {% if product.brand_link %}
+                    <a class="seperatory-dot-include" href="{{ product.brand_link }}" target="_blank" rel="noopener noreferrer">{{ product.brand_alias }}</a>
+                {% else %}
+                    <p class="seperatory-dot-include">{{ product.brand_alias }}</p>
+                {% endif %}
+                <p class="seperatory-dot-include">{{ product.get_category }}</p>
+                <p>{{ product.get_sales_repr }} {{ product.get_record_type }}</p>
+            </div>
+        </div>
+    </div>
+</div>

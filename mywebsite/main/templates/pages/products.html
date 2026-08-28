@@ -3,6 +3,9 @@
 
 {% block title %}Products - Da Child of God{% endblock %}
 {% block stylesheet %}{% static 'css/pages/products.css' %}{% endblock %}
+{% block head %}
+    <link rel="stylesheet" href="{% static 'css/components/product-card.css' %}">
+{% endblock %}
 
 {% block content %}
     <section>
@@ -14,16 +17,13 @@
             So, enjoy ;).
         </p>
     </section>
-    <section>
+    <section class="product-list">
         {% for product in products %}
-            <div class="product">
-                <img src="{{ product.cover_image.url }}" alt="{{ product.name }}">
-                <h3>{{ product.name }}</h3>
-                <p class="description">{{ product.description }}</p>
-                <p class="price">Price: ${{ product.price }}</p>
+            <div>
+                {% include "components/product-card.html" with product=product %}
             </div>
         {% empty %}
-            <p class="products-empty">No products available at the moment.</p>
+            <p class="products-empty">Sorry, no products available at the moment 😕</p>
         {% endfor %}
     </section>
 {% endblock %}
