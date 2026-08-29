@@ -1,31 +1,17 @@
 
 .product-card {
     --image-card-height: 200px;
-    --image-card-width: 300px;
+    --image-card-width: 350px;
 
     --image-card-anim-border-width: 2px;
 
     --image-height: 270px;
     --image-increase-height: 210px;
 
-    --main-color: #2494fd;
+    --main-color: #0072b4;
 
     display: flexbox;
     width: fit-content;
-
-    button {
-        background-color: white;
-        color: black;
-    }
-
-    button:hover {
-        background-color: black;
-        color: white;
-        cursor: pointer;
-    }
-    button:active {
-        cursor: default;
-    }
 
     a {
         color: var(--main-color);
@@ -35,24 +21,21 @@
 
 
 
-    .image-div {
-        position: relative;
+    .image-container {
         user-select: none;
         -moz-user-select: none;
         display: flex;
         justify-content: center;
         align-items: center;
-        transition: 0ms;
+        transition: 500ms;
         background-color: white;
         width: var(--image-card-width);
         height: var(--image-card-height);
-        border-top-left-radius: 10px;
-        border-top-right-radius: 10px;
+        border-radius: 10px;
         border: 1px solid black;
-        border-bottom: 0.5px solid black;
     }
 
-    .image-div:hover {
+    .image-container:hover {
         background-color: rgb(207, 207, 207);
         border: 1px solid rgb(65, 65, 65);
         cursor: pointer;
@@ -66,168 +49,60 @@
         transition: 500ms;
     }
 
-    .price-tag {
-        font-family: sans-serif;
-        background-color: #000000c5;
-        text-align: center;
-        color: white;
-        width: 50px;
-        position: absolute;
-        bottom: 0;
-        right: 0;
-        margin-bottom: -2px;
-        padding: 2px;
-    }
-
-
-
-
-
-
-
-
-
 
 
 
 
     .info-div {
         display: flex;
-        width: calc(var(--image-card-width) - 20px);
-        padding: 10px;
-        background-color: white;
-        border: 1px solid black;
-        border-top: 0.5px solid black;
-        border-radius: 10px;
-        border-top-left-radius: 0px;
-        border-top-right-radius: 0px;
-    }
-
-    .info-content-div {
-        display: flexbox;
-        height: 1;
-        width: 79%;
-    }
-
-    .card-info {
-        margin: 0px;
-        font-weight: 600;
-        font-size: x-large;
-        font-family: sans-serif;
-        margin-bottom: -10px;
-        text-wrap: wrap;
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-    }
-    .card-sub-info {
-        margin: 0px;
-        display: flex;
-        font-weight: 200;
-        font-family: sans-serif;
-        font-size: small;
-    }
-
-    .card-sub-info p {
-        color: #2b2b2b;
-    }
-
-    .seperatory-dot-include {
-        margin-right: 20px;
-        position: relative;
-    }
-
-    .seperatory-dot-include::after {
-        color: #2b2b2b;
-        content: '.';
-        position: absolute;
-        top: -35%;
-        left: calc(100% + 10px);
-        font-weight: 900;
-    }
-
-    .product-logo-div {
-        padding-top: -13px;
-        padding-right: 10px;
-        display: flex;
-        height: 1;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .product-logo-mask {
-        border: 2px solid black;
-        height: 35px;
-        border-radius: 50%;
-        overflow: hidden;
-    }
-
-    .product-logo-mask:hover {
-        cursor: pointer;
-    }
-
-    .product-logo-mask:active {
-        border: 2px solid black;
-        cursor: default;
-    }
-
-    .product-logo {
-        max-width: 100%;
-        max-height: 100%;
-    }
-
-    .options-div {
-        padding-top: 5px;
-        position: relative;
-    }
-
-    .options-image-div {
-        user-select: none;
-        -moz-user-select: none;
-        display: block;
-        width: 10px;
-        height: fit-content;
-    }
-
-    .options-image-div p {
-        display: flex;
-        user-select: none;
-        -moz-user-select: none;
+        flex-direction: column;
+        gap: 20px;
+        width: var(--image-card-width);
         padding: 0px;
-        margin: -16px;
-        font-size: 20px;
-        font-weight: 800;
-        justify-content: center;
     }
 
-    .options-image-div:hover {
-        cursor: pointer;
-    }
-
-    .options-image-div:active {
-        cursor: default;
-    }
-
-    .options {
-        padding-top: 10px;
-        padding-bottom: 10px;
-        top: 30px;
-        left: calc(100% - 20px);
-        user-select: none;
-        border-radius: 5px;
+    .card-title {
+        color: #2b2b2b;
+        margin: 0px;
+        font-size: 27px;
+        font-weight: 600;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
         overflow: hidden;
-        position: absolute;
-        width: 100px;
-        height: fit-content;
-        background-color: white;
     }
-    .options button {
-        width: 100%;
-        height: 36px;
-        border: none;
-    }
-    .options button:hover {
-        background-color: #00000085;
+
+    .card-sub-info {
         color: black;
+        margin: 0px;
+        padding: 0px;
+        display: flex;
+        font-size: small;
+        gap: 10px;
+    }
+
+    .sub-info {
+        margin: 0px;
+        width: 100%;
+        font-size: 15px;
+        font-weight: 450;
+        align-items: center;
+        justify-items: center;
+        text-align: center;
+    }
+
+    a {
+        font-weight: normal;
+        color: var(--main-color);
+    }
+
+    a:hover {
+        color: color-mix(in srgb, var(--main-color), black 30%)
+    }
+
+    .icon {
+        height: 15px;
     }
 }

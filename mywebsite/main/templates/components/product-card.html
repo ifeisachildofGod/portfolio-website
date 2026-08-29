@@ -1,21 +1,20 @@
+{% load static %}
+
 <div class="product-card">
-    <div class="image-div">
+    <div class="image-container">
         <img class="image" src="{{ product.cover_image.url }}" alt="{{ product.name }}">
-        <p class="price-tag">{% autoescape off %}{{ product.get_price_repr }}{% endautoescape %}</p>
     </div>
     
     <div class="info-div">
-        <div class="info-content-div">
-            <p class="card-info">{{ product.name }}</p>
-            <div class="card-sub-info">
-                {% if product.brand_link %}
-                    <a class="seperatory-dot-include" href="{{ product.brand_link }}" target="_blank" rel="noopener noreferrer">{{ product.brand_alias }}</a>
-                {% else %}
-                    <p class="seperatory-dot-include">{{ product.brand_alias }}</p>
-                {% endif %}
-                <p class="seperatory-dot-include">{{ product.get_category }}</p>
-                <p>{{ product.get_sales_repr }} {{ product.get_record_type }}</p>
-            </div>
+        <p class="card-title" title="{{ product.name }}">{{ product.name }}</p>
+        <div class="card-sub-info">
+            <div class="sub-info price-tag" style="text-align: left;">{{ product.get_price_repr }}</div>
+            {% if product.brand_link %}
+                <div class="sub-info"><a href="{{ product.brand_link }}" target="_blank" rel="noopener noreferrer"><i>@{{ product.brand_alias }}</i></a></div>
+            {% else %}
+                <div class="sub-info"><i>{{ product.brand_alias }}</i></div>
+            {% endif %}
+            <div class="sub-info" style="text-align: right;">{{ product.get_sales_repr }} {% if product.category == 0 %} <img class="icon" src="{% static 'images/icons/download.svg' %}" alt="download"> {% else %} <img class="icon" src="{% static 'images/icons/shopping-cart.svg' %}" alt="shopping-cart"> {% endif %}</div>
         </div>
     </div>
 </div>

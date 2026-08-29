@@ -65,7 +65,7 @@ class Product(models.Model):
         if self.price:
             return f"₦{self.abbreviate_number(self.price)}"
         else:
-            return "<b>Free</b>"
+            return "Free"
     
     def get_sales_repr(self):
         return self.abbreviate_number(self.sales())
