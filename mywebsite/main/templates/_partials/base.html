@@ -7,21 +7,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- Variable Title -->
-    <title>{% block title %}Da Child of God{% endblock %}</title>
+    <title>{% block title %}COG{% endblock %}</title>
     
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="{% static 'css/pages/base.css' %}">
-    <link rel="stylesheet" href="{% block stylesheet %}{% endblock %}">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
     
     <!-- Icons -->
     <link rel="icon" href="{% static 'static/logo.png' %}" type="image/png">
     <link rel="apple-touch-icon" href="{% static 'static/logo.png' %}" type="image/png">
 
-    {% block head %}{% endblock %}
+    {% block _head %}{% endblock %}
 </head>
 <body>
-    {% include 'pages/_partials/header.html' %}
-    <main>{% block content %}{% endblock %}</main>
-    {% include 'pages/_partials/footer.html' %}
+    {% block body %}{% endblock %}
 </body>
 </html>

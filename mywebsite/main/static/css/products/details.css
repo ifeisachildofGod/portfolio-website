@@ -1,0 +1,45 @@
+
+.full-area {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+}
+
+.main-content {
+    width: 65%;
+}
+
+.sidebar {
+    top: 10px;
+    width: 35%;
+    height: 100%;
+    position: sticky;
+    background-color: #00095c;
+    border-radius: 5px;
+    padding: 5px;
+}
+
+.name {
+    font-size: 45px;
+    font-weight: 600;
+}
+
+.short-description {
+    font-weight: 100;
+    font-size: 30px;
+}
+
+.description {
+    padding: 10px;
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0, 0.26);
+}
+
+.download-button {
+    color: white;
+    background-color: #00459e;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+

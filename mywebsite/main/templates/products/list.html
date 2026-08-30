@@ -1,10 +1,10 @@
-{% extends 'pages/_partials/base.html' %}
+{% extends '_partials/base_page.html' %}
 {% load static %}
 
-{% block title %}Products - Da Child of God{% endblock %}
-{% block stylesheet %}{% static 'css/pages/products.css' %}{% endblock %}
+{% block title %}Products - COG{% endblock %}
+{% block stylesheet %}{% static 'css/products/list.css' %}{% endblock %}
 {% block head %}
-    <link rel="stylesheet" href="{% static 'css/components/product-card.css' %}">
+    <link rel="stylesheet" href="{% static 'css/products/card.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -20,7 +20,7 @@
     <section class="product-list">
         {% for product in products %}
             <div>
-                {% include "components/product-card.html" with product=product %}
+                {% include "products/card.html" with product=product %}
             </div>
         {% empty %}
             <p class="products-empty">Sorry, no products available at the moment 😕</p>

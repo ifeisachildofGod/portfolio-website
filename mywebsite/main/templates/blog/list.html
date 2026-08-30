@@ -1,0 +1,19 @@
+{% extends '_partials/base_page.html' %}
+{% load static %}
+
+{% block title %}Blog - COG{% endblock %}
+{% block stylesheet %}{% static 'css/blog/list.css' %}{% endblock %}
+{% block head %}
+    <link rel="stylesheet" href="{% static 'css/blog/card.css' %}">
+{% endblock %}
+
+
+{% block content %}
+    {% for post in blog_posts %}
+        <div>
+            {% include "blog/card.html" with post=post %}
+        </div>
+    {% empty %}
+        <p class="posts-empty">Sorry, no blog today 😕</p>
+    {% endfor %}
+{% endblock %}

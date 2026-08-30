@@ -13,13 +13,6 @@
     display: flexbox;
     width: fit-content;
 
-    a {
-        color: var(--main-color);
-        text-decoration: none;
-    }
-
-
-
 
     .image-container {
         user-select: none;
@@ -93,12 +86,12 @@
         text-align: center;
     }
 
-    a {
+    a.brand_link {
         font-weight: normal;
         color: var(--main-color);
     }
 
-    a:hover {
+    a.brand_link:hover {
         color: color-mix(in srgb, var(--main-color), black 30%)
     }
 

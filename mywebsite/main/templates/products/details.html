@@ -1,0 +1,32 @@
+{% extends '_partials/base.html' %}
+{% load static %}
+
+
+{% block title %}Product — {{ product.title }}{% endblock %}
+
+{% block _head %}
+    <link rel="stylesheet" href="{% static 'css/products/details.css' %}">
+{% endblock %}
+
+{% block body %}
+    <main class="full-area">
+        <article class="main-content">
+            <h1 class="name">{{ product.name }}</h1>
+            {% if product.short_description %}
+                <p class="short-description">{{ product.short_description }}</p>
+            {% endif %}
+            <a href="{{ product.purchase_link }}" class="download-button" target="_blank" rel="noopener noreferrer">{{ product.get_purchase_type }} {% if product.category == 0 %} <img class="icon" src="{% static 'images/icons/download.svg' %}" alt="purchase"> {% else %} <img class="icon" src="{% static 'images/icons/shopping-cart.svg' %}" alt="shopping-cart"> {% endif %}</a>
+            <img src="{% static '{{ product.cover_image.url }}' %}" alt="" class="bannner_image">
+            <section class="description">
+                {{ product.description|safe }}
+            </section>
+            <section class="comment">
+                <h2>Comment</h2>
+                <p>Leave a comment</p>
+            </section>
+        </article>
+        <aside class="sidebar">
+            <a href="{{ product.purchase_link }}" class="download-button" target="_blank" rel="noopener noreferrer">{{ product.get_purchase_type }} {% if product.category == 0 %} <img class="icon" src="{% static 'images/icons/download.svg' %}" alt="purchase"> {% else %} <img class="icon" src="{% static 'images/icons/shopping-cart.svg' %}" alt="shopping-cart"> {% endif %}</a>
+        </aside>
+    </main>
+{% endblock %}

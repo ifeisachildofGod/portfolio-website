@@ -1,0 +1,28 @@
+{% extends '_partials/base_page.html' %}
+{% load static %}
+
+{% block title %}Projects - COG{% endblock %}
+{% block stylesheet %}{% static 'css/projects/list.css' %}{% endblock %}
+{% block head %}
+    <link rel="stylesheet" href="{% static 'css/projects/card.css' %}">
+{% endblock %}
+
+{% block content %}
+    <section>
+        <h2>My Projects</h2>
+        <p>
+            These projects are mostly on Github, there are six categories of project states,
+            A project is listed on my githb if it not in the draft category.<br>
+            I mean, that should be clear, but...yeah whatever.
+        </p>
+    </section>
+    <section>
+        {% for project in projects %}
+            <div>
+                {% include "projects/card.html" with project=project %}
+            </div>
+        {% empty %}
+            <p class="projects-empty">Sorry, none of my projects are available at the moment 😕</p>
+        {% endfor %}
+    </section>
+{% endblock %}

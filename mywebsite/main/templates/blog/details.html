@@ -1,0 +1,19 @@
+{% extends '_partials/base.html' %}
+{% load static %}
+
+
+{% block title %}Blog Post — {{ post.title }}{% endblock %}
+
+{% block _head %}
+    <link rel="stylesheet" href="{% static 'css/blog/details.css' %}">
+{% endblock %}
+
+{% block body %}
+    <main>
+        <h1 class="title">{{ post.title }}</h1>
+        <section class="content">
+            {{ post.content|safe }}
+        </section>
+        <p class="publish_date">{{ post.published_date }}</p>
+    </main>
+{% endblock %}

@@ -1,8 +1,8 @@
-{% extends 'pages/_partials/base.html' %}
+{% extends '_partials/base_page.html' %}
 {% load static %}
 
 {% block title %}{{ title_name }} Page Not Found{% endblock %}
-{% block stylesheet %}{% static 'pages/404/style.css' %}{% endblock %}
+{% block stylesheet %}{% static '404/style.css' %}{% endblock %}
 
 {% block content %}
     <h1>404 - Page Not Found</h1>

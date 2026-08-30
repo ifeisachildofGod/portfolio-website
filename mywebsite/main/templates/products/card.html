@@ -2,7 +2,7 @@
 
 <div class="product-card">
     <div class="image-container">
-        <img class="image" src="{{ product.cover_image.url }}" alt="{{ product.name }}">
+        <a href="{% url 'product_details' product.slug %}" style="display: contents;"><img class="image" src="{{ product.cover_image.url }}" alt="{{ product.name }}"></a>
     </div>
     
     <div class="info-div">
@@ -10,7 +10,7 @@
         <div class="card-sub-info">
             <div class="sub-info price-tag" style="text-align: left;">{{ product.get_price_repr }}</div>
             {% if product.brand_link %}
-                <div class="sub-info"><a href="{{ product.brand_link }}" target="_blank" rel="noopener noreferrer"><i>@{{ product.brand_alias }}</i></a></div>
+                <div class="sub-info"><a href="{{ product.brand_link }}" target="_blank" rel="noopener noreferrer" class="brand_link"><i>@{{ product.brand_alias }}</i></a></div>
             {% else %}
                 <div class="sub-info"><i>{{ product.brand_alias }}</i></div>
             {% endif %}
